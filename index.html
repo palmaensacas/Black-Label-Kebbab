@@ -3,25 +3,26 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Black Label Kebbab — Secar de la Real, Palma</title>
+  <title>Black Label Kebbab — Carta | Palma</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-black: #090909;
-      --bg-surface: #121212;
-      --bg-surface-hover: #1a1a1a;
-      --gold: #d4af37;
-      --gold-bright: #ecc95b;
-      --gold-muted: rgba(212, 175, 55, 0.28);
-      --text-main: #f4efe0;
-      --text-dim: #b5ad96;
-      --border-subtle: rgba(212, 175, 55, 0.22);
-      --max-w: 1040px;
-      --radius: 8px;
+      --bg: #09090b;
+      --surface: #111114;
+      --surface-hover: #17171c;
+      --text: #f4f4f6;
+      --text-muted: #9a9aa6;
+      --accent: #d4af37;
+      --accent-soft: rgba(212, 175, 55, 0.12);
+      --border: rgba(255, 255, 255, 0.08);
+      --border-accent: rgba(212, 175, 55, 0.35);
+      --max-w: 920px;
+      --radius: 14px;
     }
 
-    *,
-    *::before,
-    *::after {
+    * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -32,406 +33,474 @@
     }
 
     body {
-      background-color: var(--bg-black);
-      color: var(--gold);
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
-      line-height: 1.6;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      line-height: 1.55;
       -webkit-font-smoothing: antialiased;
-    }
-
-    a {
-      color: inherit;
-      text-decoration: none;
+      min-height: 100vh;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(212, 175, 55, 0.11), transparent 55%),
+        radial-gradient(circle at 85% 20%, rgba(255, 255, 255, 0.025), transparent 40%);
     }
 
     .container {
       width: 100%;
       max-width: var(--max-w);
       margin: 0 auto;
-      padding: 0 1.25rem;
+      padding: 0 20px;
     }
 
-    /* Cabecera y navegación */
-    .site-header {
-      position: sticky;
-      top: 0;
-      z-index: 50;
-      background-color: rgba(9, 9, 9, 0.94);
-      border-bottom: 1px solid var(--border-subtle);
-      backdrop-filter: blur(6px);
+    /* Header */
+    header {
+      padding: 64px 0 36px;
+      text-align: center;
+      border-bottom: 1px solid var(--border);
     }
 
-    .nav-wrap {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 1rem;
-      min-height: 68px;
-    }
-
-    .brand {
-      font-size: 1.1rem;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      white-space: nowrap;
-    }
-
-    .nav-menu {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 1.25rem;
-      list-style: none;
-    }
-
-    .nav-link {
-      font-size: 0.92rem;
-      letter-spacing: 0.04em;
-      color: var(--gold);
-      padding: 0.25rem 0;
-      border-bottom: 1px solid transparent;
-      transition: color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .nav-link:hover,
-    .nav-link:focus-visible {
-      color: var(--gold-bright);
-      border-bottom-color: var(--gold);
-      outline: none;
-    }
-
-    /* Portada */
-    .hero {
-      padding: 5.5rem 0 4.5rem;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .hero-eyebrow {
-      font-size: 0.8rem;
-      text-transform: uppercase;
-      letter-spacing: 0.18em;
-      color: var(--text-dim);
-      margin-bottom: 0.75rem;
-    }
-
-    .hero-title {
-      font-size: clamp(2.2rem, 6vw, 3.8rem);
-      line-height: 1.08;
-      letter-spacing: 0.04em;
-      text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 1rem;
-    }
-
-    .hero-slogan {
-      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
-      color: var(--gold);
-      max-width: 34ch;
-      margin-bottom: 2.25rem;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 0.9rem;
-    }
-
-    .btn {
+    .eyebrow {
       display: inline-flex;
       align-items: center;
-      justify-content: center;
-      padding: 0.85rem 1.5rem;
-      border-radius: var(--radius);
-      font-size: 0.95rem;
+      gap: 8px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before,
+    .eyebrow::after {
+      content: "";
+      width: 24px;
+      height: 1px;
+      background: var(--border-accent);
+    }
+
+    h1 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: clamp(2.6rem, 7vw, 4.2rem);
       font-weight: 600;
       letter-spacing: 0.04em;
-      cursor: pointer;
-      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
-    }
-
-    .btn-primary {
-      background-color: var(--gold);
-      color: var(--bg-black);
-      border: 1px solid var(--gold);
-    }
-
-    .btn-primary:hover,
-    .btn-primary:focus-visible {
-      background-color: var(--gold-bright);
-      border-color: var(--gold-bright);
-      outline: none;
-    }
-
-    .btn-secondary {
-      background-color: transparent;
-      color: var(--gold);
-      border: 1px solid var(--gold);
-    }
-
-    .btn-secondary:hover,
-    .btn-secondary:focus-visible {
-      background-color: var(--bg-surface-hover);
-      color: var(--gold-bright);
-      outline: none;
-    }
-
-    /* Secciones */
-    .section {
-      padding: 4rem 0;
-      border-bottom: 1px solid var(--border-subtle);
-    }
-
-    .section-header {
-      margin-bottom: 1.75rem;
-    }
-
-    .section-title {
-      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
-      letter-spacing: 0.05em;
+      line-height: 1.05;
       text-transform: uppercase;
-      color: var(--gold-bright);
-      margin-bottom: 0.4rem;
+      color: var(--text);
     }
 
-    .section-note {
-      color: var(--text-dim);
+    h1 span {
+      color: var(--accent);
+    }
+
+    .subtitle {
+      margin-top: 14px;
+      color: var(--text-muted);
       font-size: 0.95rem;
+      max-width: 520px;
+      margin-left: auto;
+      margin-right: auto;
     }
 
-    .placeholder-box {
-      background-color: var(--bg-surface);
-      border: 1px dashed var(--gold-muted);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-      color: var(--text-main);
-    }
-
-    .placeholder-label {
-      display: inline-block;
-      font-size: 0.78rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--gold);
-      margin-bottom: 0.4rem;
-    }
-
-    /* Pedir */
-    .order-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 1rem;
-    }
-
-    .order-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.4rem;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 1rem;
-    }
-
-    .order-card h3 {
-      font-size: 1.15rem;
-      color: var(--gold-bright);
-      margin-bottom: 0.35rem;
-    }
-
-    .order-card p {
-      font-size: 0.92rem;
-      color: var(--text-main);
-    }
-
-    /* Dónde estamos y Contacto */
-    .info-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-      gap: 1.25rem;
-    }
-
-    .info-card {
-      background-color: var(--bg-surface);
-      border: 1px solid var(--border-subtle);
-      border-radius: var(--radius);
-      padding: 1.5rem;
-    }
-
-    .info-card h3 {
-      font-size: 0.85rem;
-      text-transform: uppercase;
-      letter-spacing: 0.12em;
-      color: var(--text-dim);
-      margin-bottom: 0.5rem;
-    }
-
-    .info-value {
-      font-size: 1.05rem;
-      color: var(--gold);
+    .location-pill {
+      margin-top: 22px;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 16px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--text);
+      font-size: 0.84rem;
       font-weight: 500;
     }
 
-    .site-footer {
-      padding: 2rem 0;
-      text-align: center;
-      font-size: 0.85rem;
-      color: var(--text-dim);
+    .location-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--accent);
     }
 
-    @media (max-width: 640px) {
-      .nav-wrap {
+    /* Sticky Category Nav */
+    .nav-wrap {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      background: rgba(9, 9, 11, 0.82);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .category-nav {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      scrollbar-width: none;
+      padding: 12px 0;
+    }
+
+    .category-nav::-webkit-scrollbar {
+      display: none;
+    }
+
+    .nav-btn {
+      flex: 0 0 auto;
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid transparent;
+      padding: 8px 16px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.84rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: var(--border-accent);
+      font-weight: 600;
+    }
+
+    /* Menu Sections */
+    main {
+      padding: 40px 0 72px;
+    }
+
+    .menu-section {
+      margin-bottom: 48px;
+    }
+
+    .menu-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 14px;
+      margin-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .section-title {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.9rem;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: var(--text);
+    }
+
+    .section-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+    }
+
+    .items-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    .menu-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+    }
+
+    .menu-card:hover {
+      transform: translateY(-2px);
+      background: var(--surface-hover);
+      border-color: var(--border-accent);
+    }
+
+    .card-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 14px;
+    }
+
+    .item-name {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .item-price {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--accent);
+      white-space: nowrap;
+      line-height: 1.2;
+    }
+
+    .item-desc {
+      font-size: 0.86rem;
+      color: var(--text-muted);
+    }
+
+    .item-tag {
+      align-self: flex-start;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      padding: 3px 9px;
+      border-radius: 999px;
+    }
+
+    /* Footer */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 32px 0 48px;
+      text-align: center;
+      color: var(--text-muted);
+      font-size: 0.84rem;
+    }
+
+    footer strong {
+      color: var(--text);
+      font-weight: 600;
+    }
+
+    @media (max-width: 680px) {
+      header {
+        padding: 48px 0 28px;
+      }
+
+      .items-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .section-header {
         flex-direction: column;
         align-items: flex-start;
-        padding: 0.85rem 0;
-      }
-
-      .nav-menu {
-        gap: 0.9rem 1.1rem;
-      }
-
-      .hero {
-        padding: 3.75rem 0 3rem;
+        gap: 4px;
       }
     }
   </style>
 </head>
 <body>
-  <header class="site-header">
-    <div class="container nav-wrap">
-      <a href="#top" class="brand">Black Label Kebbab</a>
-      <nav aria-label="Navegación principal">
-        <ul class="nav-menu">
-          <li><a href="#carta" class="nav-link">Carta</a></li>
-          <li><a href="#pedir" class="nav-link">Pedir</a></li>
-          <li><a href="#donde-estamos" class="nav-link">Dónde estamos</a></li>
-          <li><a href="#contacto" class="nav-link">Contacto</a></li>
-        </ul>
-      </nav>
+  <header>
+    <div class="container">
+      <div class="eyebrow">Carta Oficial</div>
+      <h1>Black Label <span>Kebbab</span></h1>
+      <p class="subtitle">Kebabs, platos y menús preparados al momento con selección directa y precios locales en Palma.</p>
+      <div class="location-pill">
+        <span class="location-dot"></span>
+        <span>Calle Can Coll 20, Palma</span>
+      </div>
     </div>
   </header>
 
-  <main id="top">
-    <section class="hero">
-      <div class="container">
-        <p class="hero-eyebrow">Secar de la Real · Palma de Mallorca</p>
-        <h1 class="hero-title">Black Label Kebbab</h1>
-        <p class="hero-slogan">Kebabs recién hechos y barra abierta hasta tarde.</p>
-        <div class="hero-actions">
-          <a href="#carta" class="btn btn-primary">Ver la carta</a>
-          <a href="#pedir" class="btn btn-secondary">Pedir ahora</a>
-        </div>
-      </div>
-    </section>
+  <div class="nav-wrap">
+    <div class="container">
+      <nav class="category-nav" id="category-nav" aria-label="Categorías de la carta"></nav>
+    </div>
+  </div>
 
-    <section id="carta" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Carta</h2>
-          <p class="section-note">Sección pendiente de añadir los platos y precios definitivos.</p>
-        </div>
-        <div class="placeholder-box">
-          <span class="placeholder-label">Pendiente de definir</span>
-          <p>Aquí iremos incorporando la carta completa de Black Label Kebbab.</p>
-        </div>
-      </div>
-    </section>
-
-    <section id="pedir" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Pedir</h2>
-          <p class="section-note">Elige cómo quieres hacer tu pedido hoy.</p>
-        </div>
-        <div class="order-grid">
-          <article class="order-card">
-            <div>
-              <h3>Glovo</h3>
-              <p>Pide a domicilio a través de Glovo cuando tengamos el enlace activo.</p>
-            </div>
-            <a href="#pedir" class="btn btn-secondary" data-order-channel="Glovo">Glovo (pronto)</a>
-          </article>
-
-          <article class="order-card">
-            <div>
-              <h3>Uber</h3>
-              <p>Haz tu pedido por Uber Eats cuando conectemos el enlace directo.</p>
-            </div>
-            <a href="#pedir" class="btn btn-secondary" data-order-channel="Uber">Uber (pronto)</a>
-          </article>
-
-          <article class="order-card">
-            <div>
-              <h3>Pedir y recoger en local</h3>
-              <p>Encarga y pasa a recogerlo directamente en Calle Can Coll, 20.</p>
-            </div>
-            <a href="#contacto" class="btn btn-primary">Recoger en local</a>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <section id="donde-estamos" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Dónde estamos</h2>
-          <p class="section-note">Pásate por el local en nuestro horario habitual.</p>
-        </div>
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Dirección</h3>
-            <p class="info-value">Calle Can Coll, 20, Secar de la Real, Palma de Mallorca 07010</p>
-          </div>
-          <div class="info-card">
-            <h3>Horario</h3>
-            <p class="info-value">Todos los días de 13:00 a 23:00</p>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <section id="contacto" class="section">
-      <div class="container">
-        <div class="section-header">
-          <h2 class="section-title">Contacto</h2>
-          <p class="section-note">Teléfono fijo para pedidos y consultas.</p>
-        </div>
-        <div class="info-grid">
-          <div class="info-card">
-            <h3>Teléfono fijo (pedidos)</h3>
-            <p class="info-value" id="fixed-phone-placeholder">Pendiente de asignar número fijo</p>
-          </div>
-        </div>
-      </div>
-    </section>
+  <main>
+    <div class="container" id="menu-container"></div>
   </main>
 
-  <footer class="site-footer">
+  <footer>
     <div class="container">
-      <p>Black Label Kebbab · Kebabs recién hechos y barra abierta hasta tarde.</p>
+      <p><strong>Black Label Kebbab</strong> · Calle Can Coll 20, Palma de Mallorca</p>
+      <p style="margin-top: 6px;">IVA incluido · Precios en euros (€)</p>
     </div>
   </footer>
 
   <script>
-    (function () {
-      const orderButtons = document.querySelectorAll("[data-order-channel]");
-      orderButtons.forEach((btn) => {
-        btn.addEventListener("click", (event) => {
-          const href = btn.getAttribute("href");
-          if (href === "#pedir") {
-            event.preventDefault();
-            const channel = btn.getAttribute("data-order-channel");
-            const contactSection = document.getElementById("contacto");
-            if (contactSection) {
-              contactSection.scrollIntoView({ behavior: "smooth" });
-            }
-            console.info("Canal seleccionado:", channel);
+    const MENU_DATA = [
+      {
+        id: "kebabs-platos",
+        title: "Kebabs, Dürüm y Platos",
+        note: "Carne a elegir, verdura fresca y salsas",
+        items: [
+          {
+            name: "Kebab",
+            price: "5,00 €",
+            desc: "Pan de kebab recién hecho con carne a elegir, ensalada y salsas de la casa.",
+            tag: "Clásico"
+          },
+          {
+            name: "Kebab XL",
+            price: "6,50 €",
+            desc: "Tamaño XL con mayor ración de carne a elegir, verdura fresca y salsas.",
+            tag: "Más pedido"
+          },
+          {
+            name: "Dürüm XL",
+            price: "7,50 €",
+            desc: "Tortilla enrollada de gran tamaño con carne a elegir, ensalada y salsas.",
+            tag: "Tamaño XL"
+          },
+          {
+            name: "Plato Kebab",
+            price: "9,00 €",
+            desc: "Carne a elegir servida en plato con patatas fritas, ensalada y salsas.",
+            tag: "Completo"
+          },
+          {
+            name: "Kebab Box",
+            price: "6,50 €",
+            desc: "Carne a elegir, patatas fritas y salsas en formato caja práctica.",
+            tag: "Para llevar"
           }
+        ]
+      },
+      {
+        id: "extras",
+        title: "Patatas y Nuggets",
+        note: "Raciones individuales",
+        items: [
+          {
+            name: "Patatas Fritas",
+            price: "3,50 €",
+            desc: "Ración de patatas fritas crujientes recién hechas."
+          },
+          {
+            name: "Nuggets / Tenders",
+            price: "4,50 €",
+            desc: "Ración de bocados de pollo empanado crujientes por fuera y jugosos por dentro."
+          }
+        ]
+      },
+      {
+        id: "menus",
+        title: "Menús",
+        note: "Incluyen patatas fritas y bebida",
+        items: [
+          {
+            name: "Menú Kebab",
+            price: "10,00 €",
+            desc: "Kebab + patatas fritas + bebida a elegir."
+          },
+          {
+            name: "Menú Kebab XL",
+            price: "12,00 €",
+            desc: "Kebab XL + patatas fritas + bebida a elegir."
+          },
+          {
+            name: "Menú Dürüm XL",
+            price: "12,00 €",
+            desc: "Dürüm XL + patatas fritas + bebida a elegir."
+          }
+        ]
+      },
+      {
+        id: "bebidas-cafes",
+        title: "Bebidas y Cafés",
+        note: "Fríos y calientes",
+        items: [
+          {
+            name: "Refrescos",
+            price: "2,50 €",
+            desc: "Coca-Cola, Fanta, Nestea, Aquarius y similares."
+          },
+          {
+            name: "Agua",
+            price: "1,50 €",
+            desc: "Botella de agua mineral."
+          },
+          {
+            name: "Café Solo",
+            price: "1,50 €",
+            desc: "Espresso recién hecho."
+          },
+          {
+            name: "Café Cortado",
+            price: "1,60 €",
+            desc: "Espresso con un toque de leche."
+          },
+          {
+            name: "Café con Leche",
+            price: "1,70 €",
+            desc: "Café con leche caliente."
+          }
+        ]
+      }
+    ];
+
+    const navEl = document.getElementById("category-nav");
+    const containerEl = document.getElementById("menu-container");
+
+    function renderMenu(activeCategory = "all") {
+      const navButtons = [
+        `<button class="nav-btn ${activeCategory === "all" ? "active" : ""}" data-cat="all">Todo</button>`,
+        ...MENU_DATA.map(
+          (sec) =>
+            `<button class="nav-btn ${activeCategory === sec.id ? "active" : ""}" data-cat="${sec.id}">${sec.title}</button>`
+        )
+      ];
+      navEl.innerHTML = navButtons.join("");
+
+      const visibleSections =
+        activeCategory === "all"
+          ? MENU_DATA
+          : MENU_DATA.filter((sec) => sec.id === activeCategory);
+
+      containerEl.innerHTML = visibleSections
+        .map(
+          (sec) => `
+          <section class="menu-section" id="${sec.id}">
+            <div class="section-header">
+              <h2 class="section-title">${sec.title}</h2>
+              <span class="section-note">${sec.note}</span>
+            </div>
+            <div class="items-grid">
+              ${sec.items
+                .map(
+                  (item) => `
+                  <article class="menu-card">
+                    <div class="card-top">
+                      <h3 class="item-name">${item.name}</h3>
+                      <span class="item-price">${item.price}</span>
+                    </div>
+                    <p class="item-desc">${item.desc}</p>
+                    ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
+                  </article>
+                `
+                )
+                .join("")}
+            </div>
+          </section>
+        `
+        )
+        .join("");
+
+      navEl.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const target = btn.dataset.cat;
+          renderMenu(target);
+          window.scrollTo({ top: document.querySelector("header").offsetHeight, behavior: "smooth" });
         });
       });
-    })();
+    }
+
+    renderMenu("all");
   </script>
 </body>
 </html>
