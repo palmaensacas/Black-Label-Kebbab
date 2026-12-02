@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Black Label Kebbab — Secar de la Real, Palma</title>
+  <style>
+    :root {
+      --bg-black: #090909;
+      --bg-surface: #121212;
+      --bg-surface-hover: #1a1a1a;
+      --gold: #d4af37;
+      --gold-bright: #ecc95b;
+      --gold-muted: rgba(212, 175, 55, 0.28);
+      --text-main: #f4efe0;
+      --text-dim: #b5ad96;
+      --border-subtle: rgba(212, 175, 55, 0.22);
+      --max-w: 1040px;
+      --radius: 8px;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg-black);
+      color: var(--gold);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 1.25rem;
+    }
+
+    /* Cabecera y navegación */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(9, 9, 9, 0.94);
+      border-bottom: 1px solid var(--border-subtle);
+      backdrop-filter: blur(6px);
+    }
+
+    .nav-wrap {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 68px;
+    }
+
+    .brand {
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      white-space: nowrap;
+    }
+
+    .nav-menu {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.25rem;
+      list-style: none;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      letter-spacing: 0.04em;
+      color: var(--gold);
+      padding: 0.25rem 0;
+      border-bottom: 1px solid transparent;
+      transition: color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .nav-link:hover,
+    .nav-link:focus-visible {
+      color: var(--gold-bright);
+      border-bottom-color: var(--gold);
+      outline: none;
+    }
+
+    /* Portada */
+    .hero {
+      padding: 5.5rem 0 4.5rem;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--text-dim);
+      margin-bottom: 0.75rem;
+    }
+
+    .hero-title {
+      font-size: clamp(2.2rem, 6vw, 3.8rem);
+      line-height: 1.08;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 1rem;
+    }
+
+    .hero-slogan {
+      font-size: clamp(1.1rem, 2.5vw, 1.4rem);
+      color: var(--gold);
+      max-width: 34ch;
+      margin-bottom: 2.25rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.85rem 1.5rem;
+      border-radius: var(--radius);
+      font-size: 0.95rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      cursor: pointer;
+      transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
+    }
+
+    .btn-primary {
+      background-color: var(--gold);
+      color: var(--bg-black);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-primary:hover,
+    .btn-primary:focus-visible {
+      background-color: var(--gold-bright);
+      border-color: var(--gold-bright);
+      outline: none;
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--gold);
+      border: 1px solid var(--gold);
+    }
+
+    .btn-secondary:hover,
+    .btn-secondary:focus-visible {
+      background-color: var(--bg-surface-hover);
+      color: var(--gold-bright);
+      outline: none;
+    }
+
+    /* Secciones */
+    .section {
+      padding: 4rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .section-header {
+      margin-bottom: 1.75rem;
+    }
+
+    .section-title {
+      font-size: clamp(1.5rem, 3.5vw, 2.1rem);
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      color: var(--gold-bright);
+      margin-bottom: 0.4rem;
+    }
+
+    .section-note {
+      color: var(--text-dim);
+      font-size: 0.95rem;
+    }
+
+    .placeholder-box {
+      background-color: var(--bg-surface);
+      border: 1px dashed var(--gold-muted);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+      color: var(--text-main);
+    }
+
+    .placeholder-label {
+      display: inline-block;
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--gold);
+      margin-bottom: 0.4rem;
+    }
+
+    /* Pedir */
+    .order-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1rem;
+    }
+
+    .order-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+
+    .order-card h3 {
+      font-size: 1.15rem;
+      color: var(--gold-bright);
+      margin-bottom: 0.35rem;
+    }
+
+    .order-card p {
+      font-size: 0.92rem;
+      color: var(--text-main);
+    }
+
+    /* Dónde estamos y Contacto */
+    .info-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.25rem;
+    }
+
+    .info-card {
+      background-color: var(--bg-surface);
+      border: 1px solid var(--border-subtle);
+      border-radius: var(--radius);
+      padding: 1.5rem;
+    }
+
+    .info-card h3 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--text-dim);
+      margin-bottom: 0.5rem;
+    }
+
+    .info-value {
+      font-size: 1.05rem;
+      color: var(--gold);
+      font-weight: 500;
+    }
+
+    .site-footer {
+      padding: 2rem 0;
+      text-align: center;
+      font-size: 0.85rem;
+      color: var(--text-dim);
+    }
+
+    @media (max-width: 640px) {
+      .nav-wrap {
+        flex-direction: column;
+        align-items: flex-start;
+        padding: 0.85rem 0;
+      }
+
+      .nav-menu {
+        gap: 0.9rem 1.1rem;
+      }
+
+      .hero {
+        padding: 3.75rem 0 3rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-wrap">
+      <a href="#top" class="brand">Black Label Kebbab</a>
+      <nav aria-label="Navegación principal">
+        <ul class="nav-menu">
+          <li><a href="#carta" class="nav-link">Carta</a></li>
+          <li><a href="#pedir" class="nav-link">Pedir</a></li>
+          <li><a href="#donde-estamos" class="nav-link">Dónde estamos</a></li>
+          <li><a href="#contacto" class="nav-link">Contacto</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container">
+        <p class="hero-eyebrow">Secar de la Real · Palma de Mallorca</p>
+        <h1 class="hero-title">Black Label Kebbab</h1>
+        <p class="hero-slogan">Kebabs recién hechos y barra abierta hasta tarde.</p>
+        <div class="hero-actions">
+          <a href="#carta" class="btn btn-primary">Ver la carta</a>
+          <a href="#pedir" class="btn btn-secondary">Pedir ahora</a>
+        </div>
+      </div>
+    </section>
+
+    <section id="carta" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Carta</h2>
+          <p class="section-note">Sección pendiente de añadir los platos y precios definitivos.</p>
+        </div>
+        <div class="placeholder-box">
+          <span class="placeholder-label">Pendiente de definir</span>
+          <p>Aquí iremos incorporando la carta completa de Black Label Kebbab.</p>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedir" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Pedir</h2>
+          <p class="section-note">Elige cómo quieres hacer tu pedido hoy.</p>
+        </div>
+        <div class="order-grid">
+          <article class="order-card">
+            <div>
+              <h3>Glovo</h3>
+              <p>Pide a domicilio a través de Glovo cuando tengamos el enlace activo.</p>
+            </div>
+            <a href="#pedir" class="btn btn-secondary" data-order-channel="Glovo">Glovo (pronto)</a>
+          </article>
+
+          <article class="order-card">
+            <div>
+              <h3>Uber</h3>
+              <p>Haz tu pedido por Uber Eats cuando conectemos el enlace directo.</p>
+            </div>
+            <a href="#pedir" class="btn btn-secondary" data-order-channel="Uber">Uber (pronto)</a>
+          </article>
+
+          <article class="order-card">
+            <div>
+              <h3>Pedir y recoger en local</h3>
+              <p>Encarga y pasa a recogerlo directamente en Calle Can Coll, 20.</p>
+            </div>
+            <a href="#contacto" class="btn btn-primary">Recoger en local</a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="donde-estamos" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Dónde estamos</h2>
+          <p class="section-note">Pásate por el local en nuestro horario habitual.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Dirección</h3>
+            <p class="info-value">Calle Can Coll, 20, Secar de la Real, Palma de Mallorca 07010</p>
+          </div>
+          <div class="info-card">
+            <h3>Horario</h3>
+            <p class="info-value">Todos los días de 13:00 a 23:00</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contacto" class="section">
+      <div class="container">
+        <div class="section-header">
+          <h2 class="section-title">Contacto</h2>
+          <p class="section-note">Teléfono fijo para pedidos y consultas.</p>
+        </div>
+        <div class="info-grid">
+          <div class="info-card">
+            <h3>Teléfono fijo (pedidos)</h3>
+            <p class="info-value" id="fixed-phone-placeholder">Pendiente de asignar número fijo</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <p>Black Label Kebbab · Kebabs recién hechos y barra abierta hasta tarde.</p>
+    </div>
+  </footer>
+
+  <script>
+    (function () {
+      const orderButtons = document.querySelectorAll("[data-order-channel]");
+      orderButtons.forEach((btn) => {
+        btn.addEventListener("click", (event) => {
+          const href = btn.getAttribute("href");
+          if (href === "#pedir") {
+            event.preventDefault();
+            const channel = btn.getAttribute("data-order-channel");
+            const contactSection = document.getElementById("contacto");
+            if (contactSection) {
+              contactSection.scrollIntoView({ behavior: "smooth" });
+            }
+            console.info("Canal seleccionado:", channel);
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
