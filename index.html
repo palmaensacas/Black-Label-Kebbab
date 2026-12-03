@@ -1,10 +1,15 @@
-
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Black Label Kebbab — Carta | Palma</title>
+  <title>Black Label Kebab — Carta | Palma</title>
+
+  <!-- Favicon e icono para buscadores (Google) y móviles -->
+  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+  <link rel="shortcut icon" href="favicon.png" />
+  <link rel="apple-touch-icon" href="favicon.png" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
@@ -75,31 +80,18 @@
       letter-spacing: 0.24em;
       text-transform: uppercase;
       color: var(--accent-bright);
-      margin-bottom: 20px;
+      margin-bottom: 24px;
     }
 
     /* LOGO */
 
     .header-logo {
       display: block;
-      width: min(100%, 560px);
+      width: min(100%, 580px);
       height: auto;
-      margin: 0 auto 20px;
-    }
-
-    h1 {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: clamp(2.8rem, 7.5vw, 4.5rem);
-      font-weight: 600;
-      letter-spacing: 0.06em;
-      line-height: 1;
-      text-transform: uppercase;
-      color: var(--text);
-    }
-
-    h1 .gold {
-      color: var(--accent);
-      font-weight: 700;
+      margin: 0 auto 22px;
+      border-radius: 4px;
+      mix-blend-mode: lighten;
     }
 
     .subtitle {
@@ -377,7 +369,7 @@
   <footer>
     <div class="container">
       <p>
-        <strong>Black Label Kebbab</strong>
+        <strong>Black Label Kebab</strong>
         · Calle Can Coll 20, Palma de Mallorca
       </p>
 
@@ -391,184 +383,151 @@
 
   <script>
     const MENU_DATA = [
-
       {
         id: "kebabs-platos",
         title: "Kebabs, Dürüm y Platos",
         note: "Carne a elegir · Verdura · Salsas",
         items: [
-
           {
             name: "Kebab",
             price: "5,00 €",
             desc: "Pan de kebab recién hecho con carne a elegir, ensalada y salsas de la casa.",
             tag: "Clásico"
           },
-
           {
             name: "Kebab XL",
             price: "6,50 €",
             desc: "Tamaño XL con mayor ración de carne a elegir, verdura fresca y salsas.",
             tag: "Más pedido"
           },
-
           {
             name: "Dürüm XL",
             price: "7,50 €",
             desc: "Tortilla enrollada de gran tamaño con carne a elegir, ensalada y salsas.",
             tag: "Tamaño XL"
           },
-
           {
             name: "Plato Kebab",
             price: "9,00 €",
             desc: "Carne a elegir servida en plato con patatas fritas, ensalada y salsas.",
             tag: "Completo"
           },
-
           {
             name: "Kebab Box",
             price: "6,50 €",
             desc: "Carne a elegir, patatas fritas y salsas en formato caja práctica.",
             tag: "Para llevar"
           }
-
         ]
       },
-
       {
         id: "extras",
         title: "Patatas y Nuggets",
         note: "Raciones individuales",
         items: [
-
           {
             name: "Patatas Fritas",
             price: "3,50 €",
             desc: "Ración de patatas fritas crujientes recién hechas."
           },
-
           {
             name: "Nuggets / Tenders",
             price: "4,50 €",
             desc: "Ración de bocados de pollo empanado crujientes por fuera y jugosos por dentro."
           }
-
         ]
       },
-
       {
         id: "menus",
         title: "Menús",
         note: "Patatas fritas + Bebida",
         items: [
-
           {
             name: "Menú Kebab",
             price: "10,00 €",
             desc: "Kebab + patatas fritas + bebida a elegir."
           },
-
           {
             name: "Menú Kebab XL",
             price: "12,00 €",
             desc: "Kebab XL + patatas fritas + bebida a elegir."
           },
-
           {
             name: "Menú Dürüm XL",
             price: "12,00 €",
             desc: "Dürüm XL + patatas fritas + bebida a elegir."
           }
-
         ]
       },
-
       {
         id: "bebidas-cafes",
         title: "Bebidas y Cafés",
         note: "Fríos y calientes",
         items: [
-
           {
             name: "Refrescos",
             price: "2,50 €",
             desc: "Coca-Cola, Fanta, Nestea, Aquarius y similares."
           },
-
           {
             name: "Agua",
             price: "1,50 €",
             desc: "Botella de agua mineral."
           },
-
           {
             name: "Café Solo",
             price: "1,50 €",
             desc: "Espresso recién hecho."
           },
-
           {
             name: "Café Cortado",
             price: "1,60 €",
             desc: "Espresso con un toque de leche."
           },
-
           {
             name: "Café con Leche",
             price: "1,70 €",
             desc: "Café con leche caliente."
           }
-
         ]
       },
-
       {
         id: "pedidos",
         title: "Cómo Pedir",
         note: "Local y plataformas",
         items: [
-
           {
             name: "Recogida en Local",
             price: "Calle Can Coll 20",
             desc: "Pide y recoge directamente en nuestro local de Palma.",
             tag: "Local"
           },
-
           {
             name: "Uber Eats",
             price: "Disponible",
             desc: "Pide a domicilio a través de la app o web de Uber Eats.",
             tag: "Plataforma"
           },
-
           {
             name: "Glovo",
             price: "Disponible",
             desc: "Pide a domicilio a través de la app o web de Glovo.",
             tag: "Plataforma"
           }
-
         ]
       }
-
     ];
 
     const navEl = document.getElementById("category-nav");
     const containerEl = document.getElementById("menu-container");
 
     function renderMenu(activeCategory = "all") {
-
       const navButtons = [
-
         `<button class="nav-btn ${activeCategory === "all" ? "active" : ""}" data-cat="all">Todo</button>`,
-
         ...MENU_DATA.map(
           (sec) =>
             `<button class="nav-btn ${activeCategory === sec.id ? "active" : ""}" data-cat="${sec.id}">${sec.title}</button>`
         )
-
       ];
 
       navEl.innerHTML = navButtons.join("");
@@ -581,72 +540,45 @@
       containerEl.innerHTML = visibleSections
         .map(
           (sec) => `
-
           <section class="menu-section" id="${sec.id}">
-
             <div class="section-header">
-
               <h2 class="section-title">${sec.title}</h2>
-
               <span class="section-note">${sec.note}</span>
-
             </div>
-
             <div class="items-grid">
-
               ${sec.items
                 .map(
                   (item) => `
-
                   <article class="menu-card">
-
                     <div class="card-top">
-
                       <h3 class="item-name">${item.name}</h3>
-
                       <span class="item-price">${item.price}</span>
-
                     </div>
-
                     <p class="item-desc">${item.desc}</p>
-
                     ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
-
                   </article>
-
                 `
                 )
                 .join("")}
-
             </div>
-
           </section>
-
         `
         )
         .join("");
 
       navEl.querySelectorAll(".nav-btn").forEach((btn) => {
-
         btn.addEventListener("click", () => {
-
           const target = btn.dataset.cat;
-
           renderMenu(target);
-
           window.scrollTo({
             top: document.querySelector("header").offsetHeight,
             behavior: "smooth"
           });
-
         });
-
       });
-
     }
 
     renderMenu("all");
-
   </script>
 
 </body>
