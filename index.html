@@ -4,34 +4,59 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Black Label Kebab — Carta | Palma</title>
+  <meta name="description" content="Carta oficial de Black Label Kebab en Calle Can Coll 20, Palma. Kebabs, Dürüm XL, platos, menús, recogida en local y delivery." />
 
-  <!-- Favicon e icono para buscadores (Google) y móviles -->
+  <!-- Iconos para navegador y resultados de búsqueda de Google -->
   <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
+  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png" />
   <link rel="shortcut icon" href="favicon.png" />
   <link rel="apple-touch-icon" href="favicon.png" />
 
+  <!-- Datos estructurados para Google (marca, logo y ubicación) -->
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Restaurant",
+      "name": "Black Label Kebab",
+      "image": "https://blacklabelkebab.com/logo.png",
+      "logo": "https://blacklabelkebab.com/favicon.png",
+      "servesCuisine": "Kebab",
+      "priceRange": "€",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Calle Can Coll 20",
+        "addressLocality": "Palma",
+        "addressRegion": "Illes Balears",
+        "addressCountry": "ES"
+      }
+    }
+  </script>
+
+  <!-- Tipografías limpias y legibles: Outfit (títulos y precios) + Inter (lectura) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
 
   <style>
     :root {
       --bg: #050506;
       --surface: #0c0c0f;
-      --surface-hover: #121217;
+      --surface-hover: #131318;
       --text: #f5f5f7;
-      --text-muted: #8e8e99;
+      --text-muted: #9a9aa6;
       --accent: #c8a44d;
       --accent-bright: #dfc172;
       --accent-soft: rgba(200, 164, 77, 0.1);
-      --border: rgba(255, 255, 255, 0.065);
-      --border-strong: rgba(255, 255, 255, 0.13);
+      --border: rgba(255, 255, 255, 0.07);
+      --border-strong: rgba(255, 255, 255, 0.14);
       --border-accent: rgba(200, 164, 77, 0.34);
       --max-w: 940px;
-      --radius: 10px;
+      --radius: 12px;
     }
 
-    * {
+    *,
+    *::before,
+    *::after {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
@@ -44,8 +69,9 @@
     body {
       background-color: var(--bg);
       color: var(--text);
-      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
-      line-height: 1.55;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
       -webkit-font-smoothing: antialiased;
       min-height: 100vh;
       background-image:
@@ -60,10 +86,22 @@
       padding: 0 22px;
     }
 
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
     /* CABECERA */
 
     header {
-      padding: 72px 0 42px;
+      padding: 60px 0 42px;
       text-align: center;
       border-bottom: 1px solid var(--border);
     }
@@ -75,52 +113,31 @@
       padding: 6px 14px;
       border: 1px solid var(--border-accent);
       background: var(--accent-soft);
-      font-size: 0.7rem;
+      border-radius: 6px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.72rem;
       font-weight: 600;
-      letter-spacing: 0.24em;
+      letter-spacing: 0.2em;
       text-transform: uppercase;
       color: var(--accent-bright);
-      margin-bottom: 24px;
+      margin-bottom: 22px;
     }
-
-    /* LOGO */
 
     .header-logo {
       display: block;
       width: min(100%, 580px);
       height: auto;
-      margin: 0 auto 22px;
+      margin: 0 auto 20px;
       border-radius: 4px;
-      mix-blend-mode: lighten;
     }
 
     .subtitle {
-      margin-top: 16px;
+      margin-top: 12px;
       color: var(--text-muted);
-      font-size: 0.94rem;
-      max-width: 500px;
+      font-size: 0.96rem;
+      max-width: 520px;
       margin-left: auto;
       margin-right: auto;
-    }
-
-    .location-bar {
-      margin-top: 26px;
-      display: inline-flex;
-      align-items: center;
-      gap: 10px;
-      padding: 9px 18px;
-      border: 1px solid var(--border-strong);
-      background: var(--surface);
-      color: var(--text);
-      font-size: 0.82rem;
-      letter-spacing: 0.04em;
-    }
-
-    .location-diamond {
-      width: 6px;
-      height: 6px;
-      transform: rotate(45deg);
-      background: var(--accent);
     }
 
     /* NAVEGACIÓN */
@@ -131,13 +148,13 @@
       z-index: 20;
       backdrop-filter: blur(16px);
       -webkit-backdrop-filter: blur(16px);
-      background: rgba(5, 5, 6, 0.86);
+      background: rgba(5, 5, 6, 0.88);
       border-bottom: 1px solid var(--border);
     }
 
     .category-nav {
       display: flex;
-      gap: 6px;
+      gap: 8px;
       overflow-x: auto;
       scrollbar-width: none;
       padding: 12px 0;
@@ -153,18 +170,17 @@
       color: var(--text-muted);
       border: 1px solid transparent;
       padding: 8px 15px;
-      border-radius: 6px;
-      font-family: inherit;
-      font-size: 0.82rem;
+      border-radius: 8px;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.85rem;
       font-weight: 500;
-      letter-spacing: 0.02em;
       cursor: pointer;
       transition: color 0.18s ease, background 0.18s ease, border-color 0.18s ease;
     }
 
     .nav-btn:hover {
       color: var(--text);
-      background: rgba(255, 255, 255, 0.03);
+      background: rgba(255, 255, 255, 0.04);
     }
 
     .nav-btn.active {
@@ -177,7 +193,7 @@
     /* CARTA */
 
     main {
-      padding: 46px 0 78px;
+      padding: 46px 0 64px;
     }
 
     .menu-section {
@@ -199,15 +215,16 @@
     }
 
     .section-title {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 2rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.65rem;
       font-weight: 600;
-      letter-spacing: 0.02em;
+      letter-spacing: -0.01em;
       color: var(--text);
     }
 
     .section-note {
       font-size: 0.78rem;
+      font-weight: 500;
       letter-spacing: 0.04em;
       text-transform: uppercase;
       color: var(--accent);
@@ -239,64 +256,177 @@
 
     .card-top {
       display: flex;
-      align-items: flex-start;
+      align-items: baseline;
       justify-content: space-between;
       gap: 16px;
     }
 
     .item-name {
-      font-size: 1.02rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.1rem;
       font-weight: 600;
-      letter-spacing: 0.01em;
       color: var(--text);
     }
 
     .item-price {
-      font-family: 'Cormorant Garamond', Georgia, serif;
-      font-size: 1.45rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.18rem;
       font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      letter-spacing: 0.01em;
       color: var(--accent-bright);
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      padding: 3px 10px;
+      border-radius: 6px;
       white-space: nowrap;
-      line-height: 1.1;
+      line-height: 1.25;
     }
 
     .item-desc {
-      font-size: 0.85rem;
+      font-size: 0.88rem;
       color: var(--text-muted);
+      line-height: 1.55;
     }
 
     .item-tag {
       align-self: flex-start;
-      font-size: 0.68rem;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.7rem;
       font-weight: 600;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.08em;
       text-transform: uppercase;
       color: var(--accent);
       border-left: 2px solid var(--accent);
       padding-left: 8px;
     }
 
+    /* ALÉRGENOS E INFORMACIÓN LEGAL */
+
+    .info-blocks {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 18px;
+      margin-top: 56px;
+      padding-top: 42px;
+      border-top: 1px solid var(--border);
+    }
+
+    .info-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+    }
+
+    .info-box-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--accent-bright);
+      margin-bottom: 10px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .info-box p {
+      font-size: 0.84rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+      margin-bottom: 10px;
+    }
+
+    .info-box p:last-child {
+      margin-bottom: 0;
+    }
+
+    .allergen-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .allergen-pill {
+      font-size: 0.76rem;
+      font-weight: 500;
+      color: var(--text);
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid var(--border-strong);
+      padding: 4px 10px;
+      border-radius: 6px;
+    }
+
+    .legal-details {
+      margin-top: 10px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+
+    .legal-details summary {
+      cursor: pointer;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text);
+      padding: 6px 0;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .legal-details summary::-webkit-details-marker {
+      display: none;
+    }
+
+    .legal-details summary::after {
+      content: "+";
+      color: var(--accent);
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    .legal-details[open] summary::after {
+      content: "−";
+    }
+
+    .legal-details-body {
+      padding-top: 8px;
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
+
     /* PIE DE PÁGINA */
 
     footer {
       border-top: 1px solid var(--border);
-      padding: 36px 0 54px;
+      padding: 34px 0 54px;
       text-align: center;
       color: var(--text-muted);
-      font-size: 0.83rem;
+      font-size: 0.85rem;
     }
 
     footer strong {
+      font-family: 'Outfit', sans-serif;
       color: var(--text);
       font-weight: 600;
-      letter-spacing: 0.03em;
+      letter-spacing: 0.02em;
+    }
+
+    .footer-address {
+      margin-top: 6px;
+      color: var(--accent-bright);
+      font-weight: 500;
     }
 
     /* MÓVILES */
 
     @media (max-width: 680px) {
       header {
-        padding: 52px 0 32px;
+        padding: 48px 0 32px;
       }
 
       .header-logo {
@@ -319,14 +449,13 @@
 
 <body>
 
-  <!-- CABECERA CON LOGO -->
-
   <header>
     <div class="container">
-
       <div class="label-frame">
         Edición Palma · Carta Oficial
       </div>
+
+      <h1 class="sr-only">Black Label Kebab — Palma</h1>
 
       <img
         class="header-logo"
@@ -335,18 +464,10 @@
       />
 
       <p class="subtitle">
-        Kebabs, platos y menús recién preparados con selección directa en Calle Can Coll 20.
+        Kebabs, platos y menús recién preparados con selección directa en Palma.
       </p>
-
-      <div class="location-bar">
-        <span class="location-diamond"></span>
-        <span>Calle Can Coll 20, Palma</span>
-      </div>
-
     </div>
   </header>
-
-  <!-- NAVEGACIÓN -->
 
   <div class="nav-wrap">
     <div class="container">
@@ -358,28 +479,87 @@
     </div>
   </div>
 
-  <!-- CONTENIDO DE LA CARTA -->
-
   <main>
-    <div class="container" id="menu-container"></div>
-  </main>
+    <div class="container">
+      <div id="menu-container"></div>
 
-  <!-- PIE DE PÁGINA -->
+      <!-- BLOQUE DE ALÉRGENOS E INFORMACIÓN LEGAL -->
+      <section class="info-blocks" aria-label="Información sobre alérgenos y aviso legal">
+
+        <div class="info-box" id="alergenos">
+          <h2 class="info-box-title">Información sobre Alérgenos</h2>
+          <p>
+            De conformidad con el <strong>Reglamento (UE) n.º 1169/2011</strong> sobre la información alimentaria facilitada al consumidor, informamos a nuestros clientes de que nuestros productos pueden contener o haber estado en contacto con los siguientes alérgenos:
+          </p>
+          <div class="allergen-pills">
+            <span class="allergen-pill">Cereales con gluten (trigo)</span>
+            <span class="allergen-pill">Leche y derivados (lactosa)</span>
+            <span class="allergen-pill">Huevo</span>
+            <span class="allergen-pill">Mostaza</span>
+            <span class="allergen-pill">Granos de sésamo</span>
+            <span class="allergen-pill">Soja</span>
+            <span class="allergen-pill">Apio</span>
+            <span class="allergen-pill">Sulfitos</span>
+          </div>
+          <p>
+            <strong>Aviso de contaminación cruzada:</strong> Debido a la manipulación conjunta en cocina, plancha y freidora, no podemos garantizar la ausencia total de trazas de otros alérgenos. Si padeces alguna alergia o intolerancia alimentaria, <strong>consulta siempre con nuestro personal antes de realizar tu pedido</strong>.
+          </p>
+        </div>
+
+        <div class="info-box" id="informacion-legal">
+          <h2 class="info-box-title">Información Legal</h2>
+          <p>
+            Todos los precios mostrados en esta carta están expresados en euros (€) e incluyen el IVA vigente aplicable. Las fotografías, descripciones y disponibilidad de productos son orientativas y pueden variar según disponibilidad en local o plataformas de reparto.
+          </p>
+
+          <details class="legal-details">
+            <summary>Aviso Legal y Titularidad del Establecimiento</summary>
+            <div class="legal-details-body">
+              <p>
+                En cumplimiento de la Ley 34/2002, de 11 de julio, de Servicios de la Sociedad de la Información y de Comercio Electrónico (LSSI-CE), se informa que este sitio web corresponde a la carta digital informativa del establecimiento <strong>Black Label Kebab</strong>, ubicado en <strong>Calle Can Coll 20, Palma de Mallorca (Illes Balears, España)</strong>.
+              </p>
+              <p>
+                Titular / Razón Social: <strong>[Nombre del titular o empresa]</strong> · NIF/CIF: <strong>[NIF/CIF]</strong> · Correo de contacto: <strong>[email@blacklabelkebab.com]</strong>.
+              </p>
+            </div>
+          </details>
+
+          <details class="legal-details">
+            <summary>Política de Privacidad y Uso de Cookies</summary>
+            <div class="legal-details-body">
+              <p>
+                De acuerdo con el Reglamento (UE) 2016/679 (RGPD) y la Ley Orgánica 3/2018 (LOPDGDD), este sitio web tiene carácter meramente informativo para la consulta de la carta y no recaba datos personales ni utiliza cookies publicitarias o de seguimiento propias. En caso de realizar pedidos a través de plataformas externas (como Uber Eats o Glovo), el tratamiento de datos se regirá por las políticas de privacidad de dichas plataformas.
+              </p>
+            </div>
+          </details>
+
+          <details class="legal-details">
+            <summary>Condiciones de Pedidos y Hojas de Reclamaciones</summary>
+            <div class="legal-details-body">
+              <p>
+                Los pedidos para recogida se preparan bajo solicitud directa en el establecimiento. Los pedidos a domicilio gestionados mediante Uber Eats o Glovo están sujetos a las tarifas, zonas de reparto y condiciones de cada plataforma. Existen hojas de reclamaciones oficiales a disposición de los consumidores en el propio local.
+              </p>
+            </div>
+          </details>
+        </div>
+
+      </section>
+    </div>
+  </main>
 
   <footer>
     <div class="container">
       <p>
-        <strong>Black Label Kebab</strong>
-        · Calle Can Coll 20, Palma de Mallorca
+        <strong>Black Label Kebab</strong> · Palma de Mallorca
       </p>
-
-      <p style="margin-top: 6px;">
+      <p class="footer-address">
+        Calle Can Coll 20, Palma
+      </p>
+      <p style="margin-top: 8px;">
         Recogida en local · Disponible en Uber Eats y Glovo
       </p>
     </div>
   </footer>
-
-  <!-- JAVASCRIPT -->
 
   <script>
     const MENU_DATA = [
