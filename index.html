@@ -923,7 +923,8 @@
     const pickupViewEl = document.getElementById("pickup-view");
     const backBtnEl = document.getElementById("back-to-menu");
 
-    function showPickupView() {
+    function showPickupView(event) {
+      if (event) event.preventDefault();
       containerEl.style.display = "none";
       pickupViewEl.classList.add("active");
       navEl.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
@@ -938,10 +939,10 @@
       pickupViewEl.classList.remove("active");
 
       const navButtons = [
-        `<button class="nav-btn ${activeCategory === "all" ? "active" : ""}" data-cat="all">Todo</button>`,
+        `<button type="button" class="nav-btn ${activeCategory === "all" ? "active" : ""}" data-cat="all">Todo</button>`,
         ...MENU_DATA.map(
           (sec) =>
-            `<button class="nav-btn ${activeCategory === sec.id ? "active" : ""}" data-cat="${sec.id}">${sec.title}</button>`
+            `<button type="button" class="nav-btn ${activeCategory === sec.id ? "active" : ""}" data-cat="${sec.id}">${sec.title}</button>`
         )
       ];
 
@@ -997,7 +998,7 @@
         card.addEventListener("keydown", (e) => {
           if (e.key === "Enter" || e.key === " ") {
             e.preventDefault();
-            showPickupView();
+            showPickupView(e);
           }
         });
       });
