@@ -6,20 +6,18 @@
   <title>Black Label Kebab — Carta | Palma</title>
   <meta name="description" content="Carta oficial de Black Label Kebab en Calle Can Coll 20, Palma. Kebabs, Dürüm XL, platos, menús, recogida en local y delivery." />
 
-  <!-- Iconos para navegador y resultados de búsqueda de Google -->
-  <link rel="icon" type="image/png" sizes="512x512" href="favicon.png" />
-  <link rel="icon" type="image/png" sizes="48x48" href="favicon.png" />
-  <link rel="shortcut icon" href="favicon.png" />
-  <link rel="apple-touch-icon" href="favicon.png" />
+  <!-- Favicon incrustado + archivo físico para navegador y buscador de Google -->
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050506'/%3E%3Crect x='3' y='3' width='58' height='58' rx='7' fill='none' stroke='%23c8a44d' stroke-width='2.2'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='5' fill='none' stroke='%23dfc172' stroke-width='1'/%3E%3Crect x='30.2' y='10' width='3.6' height='44' rx='1.8' fill='%23dfc172'/%3E%3Cpath d='M21 19 C21 16.5, 43 16.5, 43 19 L40.5 45 C40.5 47.5, 23.5 47.5, 23.5 45 Z' fill='%23c8a44d'/%3E%3Cpath d='M21.5 24 Q32 26.5 42.5 23.5 M22 31 Q32 29 42 32 M22.8 38 Q32 40.5 41.2 38' stroke='%23050506' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050506'/%3E%3Crect x='3' y='3' width='58' height='58' rx='7' fill='none' stroke='%23c8a44d' stroke-width='2.2'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='5' fill='none' stroke='%23dfc172' stroke-width='1'/%3E%3Crect x='30.2' y='10' width='3.6' height='44' rx='1.8' fill='%23dfc172'/%3E%3Cpath d='M21 19 C21 16.5, 43 16.5, 43 19 L40.5 45 C40.5 47.5, 23.5 47.5, 23.5 45 Z' fill='%23c8a44d'/%3E%3Cpath d='M21.5 24 Q32 26.5 42.5 23.5 M22 31 Q32 29 42 32 M22.8 38 Q32 40.5 41.2 38' stroke='%23050506' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
+  <link rel="apple-touch-icon" href="favicon.svg" />
 
-  <!-- Datos estructurados para Google (marca, logo y ubicación) -->
+  <!-- Datos estructurados para Google -->
   <script type="application/ld+json">
     {
       "@context": "https://schema.org",
       "@type": "Restaurant",
       "name": "Black Label Kebab",
-      "image": "https://blacklabelkebab.com/logo.png",
-      "logo": "https://blacklabelkebab.com/favicon.png",
       "servesCuisine": "Kebab",
       "priceRange": "€",
       "address": {
@@ -32,7 +30,7 @@
     }
   </script>
 
-  <!-- Tipografías limpias y legibles: Outfit (títulos y precios) + Inter (lectura) -->
+  <!-- Tipografías limpias: Outfit + Inter -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700&display=swap" rel="stylesheet">
@@ -248,10 +246,17 @@
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
+    a.menu-card {
+      text-decoration: none;
+      color: inherit;
+      border-color: var(--border-accent);
+      cursor: pointer;
+    }
+
     .menu-card:hover {
       transform: translateY(-2px);
       background: var(--surface-hover);
-      border-color: var(--border-accent);
+      border-color: var(--accent);
     }
 
     .card-top {
@@ -270,7 +275,7 @@
 
     .item-price {
       font-family: 'Outfit', sans-serif;
-      font-size: 1.18rem;
+      font-size: 1.15rem;
       font-weight: 700;
       font-variant-numeric: tabular-nums;
       letter-spacing: 0.01em;
@@ -537,7 +542,7 @@
             <summary>Condiciones de Pedidos y Hojas de Reclamaciones</summary>
             <div class="legal-details-body">
               <p>
-                Los pedidos para recogida se preparan bajo solicitud directa en el establecimiento. Los pedidos a domicilio gestionados mediante Uber Eats o Glovo están sujetos a las tarifas, zonas de reparto y condiciones de cada plataforma. Existen hojas de reclamaciones oficiales a disposición de los consumidores en el propio local.
+                Los pedidos para recogida se preparan bajo solicitud telefónica previa y se recogen directamente en el establecimiento a la hora indicada. Los pedidos a domicilio gestionados mediante Uber Eats o Glovo están sujetos a las tarifas, zonas de reparto y condiciones de cada plataforma. Existen hojas de reclamaciones oficiales a disposición de los consumidores en el propio local.
               </p>
             </div>
           </details>
@@ -678,9 +683,10 @@
         items: [
           {
             name: "Recogida en Local",
-            price: "Calle Can Coll 20",
-            desc: "Pide y recoge directamente en nuestro local de Palma.",
-            tag: "Local"
+            price: "Ver detalles →",
+            desc: "Llama por teléfono, pide lo que quieras y te decimos la hora de recogida en Calle Can Coll 20.",
+            tag: "Pulsa aquí para pedir",
+            href: "recogida.html"
           },
           {
             name: "Uber Eats",
@@ -727,18 +733,23 @@
             </div>
             <div class="items-grid">
               ${sec.items
-                .map(
-                  (item) => `
-                  <article class="menu-card">
-                    <div class="card-top">
-                      <h3 class="item-name">${item.name}</h3>
-                      <span class="item-price">${item.price}</span>
-                    </div>
-                    <p class="item-desc">${item.desc}</p>
-                    ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
-                  </article>
-                `
-                )
+                .map((item) => {
+                  const tagOpen = item.href
+                    ? `<a class="menu-card" href="${item.href}">`
+                    : `<article class="menu-card">`;
+                  const tagClose = item.href ? `</a>` : `</article>`;
+
+                  return `
+                    ${tagOpen}
+                      <div class="card-top">
+                        <h3 class="item-name">${item.name}</h3>
+                        <span class="item-price">${item.price}</span>
+                      </div>
+                      <p class="item-desc">${item.desc}</p>
+                      ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
+                    ${tagClose}
+                  `;
+                })
                 .join("")}
             </div>
           </section>
