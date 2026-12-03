@@ -6,11 +6,9 @@
   <title>Black Label Kebab — Carta | Palma</title>
   <meta name="description" content="Carta oficial de Black Label Kebab en Calle Can Coll 20, Palma. Kebabs, Dürüm XL, platos, menús, recogida en local y delivery." />
 
-  <!-- Favicon incrustado + archivo físico para navegador y buscador de Google -->
-  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <!-- Favicon incrustado (no depende de archivos ni carpetas extra) -->
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050506'/%3E%3Crect x='3' y='3' width='58' height='58' rx='7' fill='none' stroke='%23c8a44d' stroke-width='2.2'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='5' fill='none' stroke='%23dfc172' stroke-width='1'/%3E%3Crect x='30.2' y='10' width='3.6' height='44' rx='1.8' fill='%23dfc172'/%3E%3Cpath d='M21 19 C21 16.5, 43 16.5, 43 19 L40.5 45 C40.5 47.5, 23.5 47.5, 23.5 45 Z' fill='%23c8a44d'/%3E%3Cpath d='M21.5 24 Q32 26.5 42.5 23.5 M22 31 Q32 29 42 32 M22.8 38 Q32 40.5 41.2 38' stroke='%23050506' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
   <link rel="shortcut icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23050506'/%3E%3Crect x='3' y='3' width='58' height='58' rx='7' fill='none' stroke='%23c8a44d' stroke-width='2.2'/%3E%3Crect x='6.5' y='6.5' width='51' height='51' rx='5' fill='none' stroke='%23dfc172' stroke-width='1'/%3E%3Crect x='30.2' y='10' width='3.6' height='44' rx='1.8' fill='%23dfc172'/%3E%3Cpath d='M21 19 C21 16.5, 43 16.5, 43 19 L40.5 45 C40.5 47.5, 23.5 47.5, 23.5 45 Z' fill='%23c8a44d'/%3E%3Cpath d='M21.5 24 Q32 26.5 42.5 23.5 M22 31 Q32 29 42 32 M22.8 38 Q32 40.5 41.2 38' stroke='%23050506' stroke-width='2.2' stroke-linecap='round' fill='none'/%3E%3C/svg%3E" />
-  <link rel="apple-touch-icon" href="favicon.svg" />
 
   <!-- Datos estructurados para Google -->
   <script type="application/ld+json">
@@ -246,9 +244,7 @@
       transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
     }
 
-    a.menu-card {
-      text-decoration: none;
-      color: inherit;
+    .menu-card.clickable-card {
       border-color: var(--border-accent);
       cursor: pointer;
     }
@@ -306,6 +302,170 @@
       padding-left: 8px;
     }
 
+    /* VISTA DE RECOGIDA EN LOCAL (DENTRO DEL MISMO INDEX) */
+
+    .pickup-view {
+      display: none;
+    }
+
+    .pickup-view.active {
+      display: block;
+    }
+
+    .back-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid var(--border-accent);
+      padding: 9px 16px;
+      border-radius: 8px;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      cursor: pointer;
+      margin-bottom: 24px;
+      transition: background 0.2s ease;
+    }
+
+    .back-btn:hover {
+      background: rgba(200, 164, 77, 0.2);
+    }
+
+    .pickup-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text);
+      margin-bottom: 10px;
+    }
+
+    .pickup-lead {
+      color: var(--text-muted);
+      font-size: 0.98rem;
+      margin-bottom: 28px;
+    }
+
+    .pickup-steps {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .pickup-step {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 20px;
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-badge {
+      flex: 0 0 32px;
+      height: 32px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid var(--border-accent);
+      color: var(--accent-bright);
+      font-family: 'Outfit', sans-serif;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .pickup-step h3 {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 3px;
+    }
+
+    .pickup-step p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+    }
+
+    .pickup-box {
+      background: var(--surface);
+      border: 1px solid var(--border-accent);
+      border-radius: var(--radius);
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+
+    .pickup-label {
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+
+    .pickup-phone {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 700;
+      font-variant-numeric: tabular-nums;
+      color: var(--text);
+      margin-bottom: 14px;
+    }
+
+    .pickup-address {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.15rem;
+      font-weight: 600;
+      color: var(--text);
+      margin-bottom: 12px;
+    }
+
+    .btn-call {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 20px;
+      background: var(--accent);
+      color: #050506;
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border-radius: 10px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-call:hover {
+      background: var(--accent-bright);
+    }
+
+    .btn-map {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 11px 16px;
+      background: var(--accent-soft);
+      color: var(--accent-bright);
+      border: 1px solid var(--border-accent);
+      text-decoration: none;
+      font-family: 'Outfit', sans-serif;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border-radius: 8px;
+      transition: background 0.2s ease;
+    }
+
+    .btn-map:hover {
+      background: rgba(200, 164, 77, 0.2);
+    }
+
     /* ALÉRGENOS E INFORMACIÓN LEGAL */
 
     .info-blocks {
@@ -330,9 +490,6 @@
       font-weight: 600;
       color: var(--accent-bright);
       margin-bottom: 10px;
-      display: flex;
-      align-items: center;
-      gap: 8px;
     }
 
     .info-box p {
@@ -486,7 +643,64 @@
 
   <main>
     <div class="container">
+
+      <!-- VISTA NORMAL DE LA CARTA -->
       <div id="menu-container"></div>
+
+      <!-- VISTA DE RECOGIDA EN LOCAL (SE MUESTRA AL PULSAR EN RECOGIDA EN LOCAL) -->
+      <section class="pickup-view" id="pickup-view" aria-label="Información de recogida en local">
+        <button type="button" class="back-btn" id="back-to-menu">← Volver a la carta</button>
+
+        <h2 class="pickup-title">Recogida en Local</h2>
+        <p class="pickup-lead">
+          Pide por teléfono para recoger tu pedido recién hecho sin esperas en nuestro local.
+        </p>
+
+        <div class="pickup-steps">
+          <div class="pickup-step">
+            <div class="step-badge">1</div>
+            <div>
+              <h3>Llama por teléfono</h3>
+              <p>Llámanos directamente al teléfono del local para hacer tu pedido.</p>
+            </div>
+          </div>
+
+          <div class="pickup-step">
+            <div class="step-badge">2</div>
+            <div>
+              <h3>Pide lo que quieras</h3>
+              <p>Elige tus kebabs, dürüm, platos, menús o bebidas, la carne y las salsas que prefieras.</p>
+            </div>
+          </div>
+
+          <div class="pickup-step">
+            <div class="step-badge">3</div>
+            <div>
+              <h3>Te decimos la hora de recogida</h3>
+              <p>Por teléfono te indicaremos la hora exacta en la que estará listo para pasar a recogerlo.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="pickup-box">
+          <div class="pickup-label">Teléfono para pedidos</div>
+          <div class="pickup-phone">+34 600 00 00 00</div>
+          <a href="tel:+34600000000" class="btn-call">Llamar ahora</a>
+        </div>
+
+        <div class="pickup-box">
+          <div class="pickup-label">Dirección de recogida</div>
+          <div class="pickup-address">Calle Can Coll 20, Palma</div>
+          <a
+            href="https://www.google.com/maps/search/?api=1&query=Calle+Can+Coll+20,+Palma"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="btn-map"
+          >
+            Ver en Google Maps →
+          </a>
+        </div>
+      </section>
 
       <!-- BLOQUE DE ALÉRGENOS E INFORMACIÓN LEGAL -->
       <section class="info-blocks" aria-label="Información sobre alérgenos y aviso legal">
@@ -686,7 +900,7 @@
             price: "Ver detalles →",
             desc: "Llama por teléfono, pide lo que quieras y te decimos la hora de recogida en Calle Can Coll 20.",
             tag: "Pulsa aquí para pedir",
-            href: "recogida.html"
+            action: "pickup"
           },
           {
             name: "Uber Eats",
@@ -706,8 +920,23 @@
 
     const navEl = document.getElementById("category-nav");
     const containerEl = document.getElementById("menu-container");
+    const pickupViewEl = document.getElementById("pickup-view");
+    const backBtnEl = document.getElementById("back-to-menu");
+
+    function showPickupView() {
+      containerEl.style.display = "none";
+      pickupViewEl.classList.add("active");
+      navEl.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
+      window.scrollTo({
+        top: document.querySelector("header").offsetHeight,
+        behavior: "smooth"
+      });
+    }
 
     function renderMenu(activeCategory = "all") {
+      containerEl.style.display = "block";
+      pickupViewEl.classList.remove("active");
+
       const navButtons = [
         `<button class="nav-btn ${activeCategory === "all" ? "active" : ""}" data-cat="all">Todo</button>`,
         ...MENU_DATA.map(
@@ -733,23 +962,18 @@
             </div>
             <div class="items-grid">
               ${sec.items
-                .map((item) => {
-                  const tagOpen = item.href
-                    ? `<a class="menu-card" href="${item.href}">`
-                    : `<article class="menu-card">`;
-                  const tagClose = item.href ? `</a>` : `</article>`;
-
-                  return `
-                    ${tagOpen}
-                      <div class="card-top">
-                        <h3 class="item-name">${item.name}</h3>
-                        <span class="item-price">${item.price}</span>
-                      </div>
-                      <p class="item-desc">${item.desc}</p>
-                      ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
-                    ${tagClose}
-                  `;
-                })
+                .map(
+                  (item) => `
+                  <article class="menu-card ${item.action === "pickup" ? "clickable-card" : ""}" ${item.action === "pickup" ? 'data-action="pickup" tabindex="0" role="button"' : ""}>
+                    <div class="card-top">
+                      <h3 class="item-name">${item.name}</h3>
+                      <span class="item-price">${item.price}</span>
+                    </div>
+                    <p class="item-desc">${item.desc}</p>
+                    ${item.tag ? `<span class="item-tag">${item.tag}</span>` : ""}
+                  </article>
+                `
+                )
                 .join("")}
             </div>
           </section>
@@ -767,7 +991,25 @@
           });
         });
       });
+
+      containerEl.querySelectorAll('[data-action="pickup"]').forEach((card) => {
+        card.addEventListener("click", showPickupView);
+        card.addEventListener("keydown", (e) => {
+          if (e.key === "Enter" || e.key === " ") {
+            e.preventDefault();
+            showPickupView();
+          }
+        });
+      });
     }
+
+    backBtnEl.addEventListener("click", () => {
+      renderMenu("all");
+      window.scrollTo({
+        top: document.querySelector("header").offsetHeight,
+        behavior: "smooth"
+      });
+    });
 
     renderMenu("all");
   </script>
